@@ -1,0 +1,55 @@
+# Fibwall — store listing
+
+English (UK). Plain description for the stores. Age rating aimed at 4+ / Everyone. Keep the store name as Fibwall.
+
+## Name
+
+Fibwall
+
+## Subtitle
+
+Pass-the-phone bluffing game
+
+## Short description
+
+Two people, a wall, and a hidden object each. The phone deals who tells the truth, times the questions, and keeps the score.
+
+## Full description
+
+Fibwall is a pass-the-phone game for two people, or for a group of three to six.
+
+You sit either side of a wall, a book, or a cereal box. Each of you has something hidden. The phone decides, in secret, whether you tell the truth or fib. If you fib, it suggests a cover that could pass for the real thing. You question each other, call truth or fib, then the wall comes down.
+
+The phone is the referee. It deals the roles, offers fetch cards so the rounds change, deals question cards, runs a clock, hides the verdicts until everyone has locked one, and keeps the score.
+
+Hot seat is for three to six players. One person hides an object. Everyone else asks, and each of them locks a private call. The hot seat moves round the group.
+
+There are no accounts and no adverts. The game works with the phone offline. Names stay on the phone for the game, then they are forgotten.
+
+How a round works:
+
+- Fetch an object, if you turned fetch cards on.
+- Look at your secret role. Only you should see it.
+- Say what you’ve got.
+- Ask questions until the clock ends. You can draw a question card.
+- Each person locks truth or fib in private.
+- The phone shows the roles, the wall comes down, and the score updates.
+
+Made for a table, a sofa, or the floor.
+
+Biszaal Tech
+
+## Privacy (for the forms, not for the listing blurb)
+
+- No account.
+- No data collected by the app.
+- Names and typed claims stay in memory until the game ends. They are not sent anywhere.
+- A share card leaves the phone only if the player taps share.
+- Analytics are switched off in this version.
+- No camera. No microphone. No adverts. No purchases.
+
+The hosted privacy page is not ready. Do not submit until `PRIVACY_POLICY_URL` in `src/share/links.ts` points at a real page, and the settings screen links to it.
+
+## Age
+
+4+ / Everyone. The pack is household objects and questions. Nothing sharp, hot, glass, edible, medical, or chemical. No pets or children as the subject of a card.
