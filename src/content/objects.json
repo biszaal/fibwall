@@ -604,8 +604,8 @@
       "familyId": "soft"
     },
     {
-      "id": "soft--washcloth",
-      "name": "a washcloth",
+      "id": "soft--cushion-cover",
+      "name": "a cushion cover",
       "familyId": "soft"
     },
     {
@@ -1779,8 +1779,8 @@
       "familyId": "flat"
     },
     {
-      "id": "flat--plastic-poker-chip",
-      "name": "a plastic poker chip",
+      "id": "flat--plastic-counter",
+      "name": "a plastic counter",
       "familyId": "flat"
     },
     {

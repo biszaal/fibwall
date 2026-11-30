@@ -50,6 +50,13 @@ Rules and the blocklist are in `src/content/RULES.md` and `src/content/blocklist
 
 ## Still to do on a real phone
 
-The device list is in `docs/DEVICE_TEST_CHECKLIST.md`. Store copy is in `docs/STORE_LISTING.md`. Decisions made while Bishal was away are in `docs/DECISIONS.md`.
+- [ ] Hold-to-reveal actually hides the role at a real table
+- [ ] A first Duel takes about 2–4 minutes
+- [ ] The clock, haptics, and keep-awake behave on both phones
+- [ ] Fib covers feel believable in a real room
+- [ ] The share card posts to TikTok, Instagram Stories, and WhatsApp, and cancel returns cleanly
+- [ ] It is more fun than playing with no phone
+
+The full device list is in `docs/DEVICE_TEST_CHECKLIST.md`. Store copy is in `docs/STORE_LISTING.md`. Decisions made while Bishal was away are in `docs/DECISIONS.md`.
 
 Fill in `STORE_URL` and `PRIVACY_POLICY_URL` in `src/share/links.ts` before submission. Store submission is a separate, manual step.
