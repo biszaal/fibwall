@@ -1,0 +1,705 @@
+{
+  "locale": "en-GB",
+  "cards": [
+    {
+      "id": "sound-01",
+      "type": "sound",
+      "text": "Make it make a sound."
+    },
+    {
+      "id": "sound-02",
+      "type": "sound",
+      "text": "Shake it once, gently."
+    },
+    {
+      "id": "sound-03",
+      "type": "sound",
+      "text": "Tap it on the table three times."
+    },
+    {
+      "id": "sound-04",
+      "type": "sound",
+      "text": "Knock it with one knuckle."
+    },
+    {
+      "id": "sound-05",
+      "type": "sound",
+      "text": "Scratch it lightly with a fingernail."
+    },
+    {
+      "id": "sound-06",
+      "type": "sound",
+      "text": "Rub it against your sleeve."
+    },
+    {
+      "id": "sound-07",
+      "type": "sound",
+      "text": "Click it if it clicks."
+    },
+    {
+      "id": "sound-08",
+      "type": "sound",
+      "text": "Rattle it near the wall."
+    },
+    {
+      "id": "sound-09",
+      "type": "sound",
+      "text": "Set it down so the table hears it."
+    },
+    {
+      "id": "sound-10",
+      "type": "sound",
+      "text": "Drum your fingers on it."
+    },
+    {
+      "id": "sound-11",
+      "type": "sound",
+      "text": "Flex it so we hear the material."
+    },
+    {
+      "id": "sound-12",
+      "type": "sound",
+      "text": "Roll it a short way along the table."
+    },
+    {
+      "id": "sound-13",
+      "type": "sound",
+      "text": "Open it if it opens, then close it."
+    },
+    {
+      "id": "sound-14",
+      "type": "sound",
+      "text": "Give it one firm tap."
+    },
+    {
+      "id": "sound-15",
+      "type": "sound",
+      "text": "Shake it from side to side."
+    },
+    {
+      "id": "sound-16",
+      "type": "sound",
+      "text": "Tip it slowly if anything is inside."
+    },
+    {
+      "id": "sound-17",
+      "type": "sound",
+      "text": "Make the quietest sound you can with it."
+    },
+    {
+      "id": "sound-18",
+      "type": "sound",
+      "text": "Make the loudest sound you can without standing up."
+    },
+    {
+      "id": "sound-19",
+      "type": "sound",
+      "text": "Scrape it once on the wall."
+    },
+    {
+      "id": "sound-20",
+      "type": "sound",
+      "text": "Count three taps out loud."
+    },
+    {
+      "id": "sound-21",
+      "type": "sound",
+      "text": "Hum a note, then tap it."
+    },
+    {
+      "id": "sound-22",
+      "type": "sound",
+      "text": "Tap it against your other hand."
+    },
+    {
+      "id": "sound-23",
+      "type": "sound",
+      "text": "Rustle it if it rustles."
+    },
+    {
+      "id": "sound-24",
+      "type": "sound",
+      "text": "Knock twice, then once."
+    },
+    {
+      "id": "sound-25",
+      "type": "sound",
+      "text": "Hold it in a loose fist and shake."
+    },
+    {
+      "id": "sound-26",
+      "type": "sound",
+      "text": "Let it swing from a finger if it can, and listen."
+    },
+    {
+      "id": "sound-27",
+      "type": "sound",
+      "text": "Tap it in time with a clap."
+    },
+    {
+      "id": "sound-28",
+      "type": "sound",
+      "text": "Give the wall one knock with it."
+    },
+    {
+      "id": "touch-01",
+      "type": "touch",
+      "text": "Let someone feel only a corner."
+    },
+    {
+      "id": "touch-02",
+      "type": "touch",
+      "text": "Press it into your palm and say if it gives."
+    },
+    {
+      "id": "touch-03",
+      "type": "touch",
+      "text": "Slide one corner under the wall, then pull it back."
+    },
+    {
+      "id": "touch-04",
+      "type": "touch",
+      "text": "Say whether it feels warm or cool."
+    },
+    {
+      "id": "touch-05",
+      "type": "touch",
+      "text": "Say whether the surface is rough or smooth."
+    },
+    {
+      "id": "touch-06",
+      "type": "touch",
+      "text": "Keep hold of it and let one finger feel the weight."
+    },
+    {
+      "id": "touch-07",
+      "type": "touch",
+      "text": "Pinch it and say if it squishes."
+    },
+    {
+      "id": "touch-08",
+      "type": "touch",
+      "text": "Say if it feels hollow."
+    },
+    {
+      "id": "touch-09",
+      "type": "touch",
+      "text": "Wrap it in your sleeve and let someone poke it once."
+    },
+    {
+      "id": "touch-10",
+      "type": "touch",
+      "text": "Say if the edge is round or square."
+    },
+    {
+      "id": "touch-11",
+      "type": "touch",
+      "text": "Balance it on your open palm."
+    },
+    {
+      "id": "touch-12",
+      "type": "touch",
+      "text": "Say how many corners you can feel."
+    },
+    {
+      "id": "touch-13",
+      "type": "touch",
+      "text": "Hold it to your cheek for a moment."
+    },
+    {
+      "id": "touch-14",
+      "type": "touch",
+      "text": "Say if it folds."
+    },
+    {
+      "id": "touch-15",
+      "type": "touch",
+      "text": "Stretch it gently if it stretches."
+    },
+    {
+      "id": "touch-16",
+      "type": "touch",
+      "text": "Say if it has a lid."
+    },
+    {
+      "id": "touch-17",
+      "type": "touch",
+      "text": "Say if it has a hole you can feel."
+    },
+    {
+      "id": "touch-18",
+      "type": "touch",
+      "text": "Rest one finger on it for three seconds."
+    },
+    {
+      "id": "touch-19",
+      "type": "touch",
+      "text": "Compare the weight with your shoe, still hidden."
+    },
+    {
+      "id": "touch-20",
+      "type": "touch",
+      "text": "Say if it is softer than your sleeve."
+    },
+    {
+      "id": "touch-21",
+      "type": "touch",
+      "text": "Say if the texture changes from one side to the other."
+    },
+    {
+      "id": "touch-22",
+      "type": "touch",
+      "text": "Trace the outline on the table with a finger."
+    },
+    {
+      "id": "touch-23",
+      "type": "touch",
+      "text": "Say if it feels damp or dry."
+    },
+    {
+      "id": "touch-24",
+      "type": "touch",
+      "text": "Cover it with both hands and describe the shape."
+    },
+    {
+      "id": "touch-25",
+      "type": "touch",
+      "text": "Let someone feel it through a hanky."
+    },
+    {
+      "id": "touch-26",
+      "type": "touch",
+      "text": "Press it flat if it can go flat, then let it spring back."
+    },
+    {
+      "id": "touch-27",
+      "type": "touch",
+      "text": "Say if one end is heavier than the other."
+    },
+    {
+      "id": "touch-28",
+      "type": "touch",
+      "text": "Rub a thumb across it and say what you notice."
+    },
+    {
+      "id": "describe-01",
+      "type": "describe",
+      "text": "Tell me the colour."
+    },
+    {
+      "id": "describe-02",
+      "type": "describe",
+      "text": "Name the material."
+    },
+    {
+      "id": "describe-03",
+      "type": "describe",
+      "text": "Say how heavy it feels."
+    },
+    {
+      "id": "describe-04",
+      "type": "describe",
+      "text": "Is it bigger than your palm?"
+    },
+    {
+      "id": "describe-05",
+      "type": "describe",
+      "text": "Is it longer than your hand?"
+    },
+    {
+      "id": "describe-06",
+      "type": "describe",
+      "text": "Name the main colour and one other."
+    },
+    {
+      "id": "describe-07",
+      "type": "describe",
+      "text": "Is it patterned?"
+    },
+    {
+      "id": "describe-08",
+      "type": "describe",
+      "text": "Does it look new or worn?"
+    },
+    {
+      "id": "describe-09",
+      "type": "describe",
+      "text": "Is it see-through?"
+    },
+    {
+      "id": "describe-10",
+      "type": "describe",
+      "text": "Is it shiny?"
+    },
+    {
+      "id": "describe-11",
+      "type": "describe",
+      "text": "How many parts does it have?"
+    },
+    {
+      "id": "describe-12",
+      "type": "describe",
+      "text": "Is there a logo? Yes or no."
+    },
+    {
+      "id": "describe-13",
+      "type": "describe",
+      "text": "Which room does it belong in?"
+    },
+    {
+      "id": "describe-14",
+      "type": "describe",
+      "text": "Would it fit in a pocket?"
+    },
+    {
+      "id": "describe-15",
+      "type": "describe",
+      "text": "Is it flat?"
+    },
+    {
+      "id": "describe-16",
+      "type": "describe",
+      "text": "Is it round?"
+    },
+    {
+      "id": "describe-17",
+      "type": "describe",
+      "text": "Say one word for the shape."
+    },
+    {
+      "id": "describe-18",
+      "type": "describe",
+      "text": "Is it darker than the table?"
+    },
+    {
+      "id": "describe-19",
+      "type": "describe",
+      "text": "Does it bend?"
+    },
+    {
+      "id": "describe-20",
+      "type": "describe",
+      "text": "Is it made of more than one material?"
+    },
+    {
+      "id": "describe-21",
+      "type": "describe",
+      "text": "Which colour do you see the most?"
+    },
+    {
+      "id": "describe-22",
+      "type": "describe",
+      "text": "Is there any metal on it?"
+    },
+    {
+      "id": "describe-23",
+      "type": "describe",
+      "text": "Is there any cloth on it?"
+    },
+    {
+      "id": "describe-24",
+      "type": "describe",
+      "text": "Is it taller than it is wide?"
+    },
+    {
+      "id": "describe-25",
+      "type": "describe",
+      "text": "Name the closest colour on your clothes."
+    },
+    {
+      "id": "describe-26",
+      "type": "describe",
+      "text": "Would it pack into a small bag? Yes or no."
+    },
+    {
+      "id": "describe-27",
+      "type": "describe",
+      "text": "Is it darker or lighter than your sleeve?"
+    },
+    {
+      "id": "describe-28",
+      "type": "describe",
+      "text": "Say if it looks handmade."
+    },
+    {
+      "id": "read-01",
+      "type": "read",
+      "text": "Read one word on it."
+    },
+    {
+      "id": "read-02",
+      "type": "read",
+      "text": "Say if there is any writing."
+    },
+    {
+      "id": "read-03",
+      "type": "read",
+      "text": "Read the first letter only."
+    },
+    {
+      "id": "read-04",
+      "type": "read",
+      "text": "Spell one word you can see."
+    },
+    {
+      "id": "read-05",
+      "type": "read",
+      "text": "How many letters are in the longest word?"
+    },
+    {
+      "id": "read-06",
+      "type": "read",
+      "text": "Read a number if there is one."
+    },
+    {
+      "id": "read-07",
+      "type": "read",
+      "text": "Say the language of any writing, or say there is none."
+    },
+    {
+      "id": "read-08",
+      "type": "read",
+      "text": "Read the smallest word."
+    },
+    {
+      "id": "read-09",
+      "type": "read",
+      "text": "Tell me the first and last letter of one word."
+    },
+    {
+      "id": "read-10",
+      "type": "read",
+      "text": "Is any of the writing handwritten?"
+    },
+    {
+      "id": "read-11",
+      "type": "read",
+      "text": "Read a word that is a colour, or say there is not one."
+    },
+    {
+      "id": "read-12",
+      "type": "read",
+      "text": "Is there a barcode? Yes or no."
+    },
+    {
+      "id": "read-13",
+      "type": "read",
+      "text": "Read two letters and stop."
+    },
+    {
+      "id": "read-14",
+      "type": "read",
+      "text": "Is there a date on it?"
+    },
+    {
+      "id": "read-15",
+      "type": "read",
+      "text": "Describe the lettering without reading a whole word."
+    },
+    {
+      "id": "read-16",
+      "type": "read",
+      "text": "Is any word in capitals?"
+    },
+    {
+      "id": "read-17",
+      "type": "read",
+      "text": "Read one word backwards."
+    },
+    {
+      "id": "read-18",
+      "type": "read",
+      "text": "Is there a price?"
+    },
+    {
+      "id": "read-19",
+      "type": "read",
+      "text": "Read one syllable and stop."
+    },
+    {
+      "id": "read-20",
+      "type": "read",
+      "text": "Is the writing on a label?"
+    },
+    {
+      "id": "read-21",
+      "type": "read",
+      "text": "Read nothing longer than four letters."
+    },
+    {
+      "id": "read-22",
+      "type": "read",
+      "text": "Say the first word you see, then stop."
+    },
+    {
+      "id": "read-23",
+      "type": "read",
+      "text": "If there is no writing, say blank."
+    },
+    {
+      "id": "read-24",
+      "type": "read",
+      "text": "Count the words you can see. Do not read them."
+    },
+    {
+      "id": "read-25",
+      "type": "read",
+      "text": "Is the text printed or raised?"
+    },
+    {
+      "id": "read-26",
+      "type": "read",
+      "text": "Point to a letter and name it."
+    },
+    {
+      "id": "read-27",
+      "type": "read",
+      "text": "Say if the writing is large or tiny."
+    },
+    {
+      "id": "read-28",
+      "type": "read",
+      "text": "Read the last letter of one word."
+    },
+    {
+      "id": "use-01",
+      "type": "use",
+      "text": "Mime how you would use it, with no words."
+    },
+    {
+      "id": "use-02",
+      "type": "use",
+      "text": "Show how you hold it, keeping it hidden."
+    },
+    {
+      "id": "use-03",
+      "type": "use",
+      "text": "Pretend to put it away."
+    },
+    {
+      "id": "use-04",
+      "type": "use",
+      "text": "Act out the room it lives in."
+    },
+    {
+      "id": "use-05",
+      "type": "use",
+      "text": "Use it with one hand, the ordinary way."
+    },
+    {
+      "id": "use-06",
+      "type": "use",
+      "text": "Mime lending it to a friend."
+    },
+    {
+      "id": "use-07",
+      "type": "use",
+      "text": "Show the gesture you make just before you use it."
+    },
+    {
+      "id": "use-08",
+      "type": "use",
+      "text": "Pretend to pack it."
+    },
+    {
+      "id": "use-09",
+      "type": "use",
+      "text": "Hold it the way you would if you were in a hurry."
+    },
+    {
+      "id": "use-10",
+      "type": "use",
+      "text": "Mime the sound with your mouth, and keep the object still."
+    },
+    {
+      "id": "use-11",
+      "type": "use",
+      "text": "Show how many hands it needs."
+    },
+    {
+      "id": "use-12",
+      "type": "use",
+      "text": "Pretend to pass it across and stop before it shows."
+    },
+    {
+      "id": "use-13",
+      "type": "use",
+      "text": "Act the job it does in the house."
+    },
+    {
+      "id": "use-14",
+      "type": "use",
+      "text": "Show, with your hands, where on a shelf it would sit."
+    },
+    {
+      "id": "use-15",
+      "type": "use",
+      "text": "Mime opening it."
+    },
+    {
+      "id": "use-16",
+      "type": "use",
+      "text": "Mime closing it."
+    },
+    {
+      "id": "use-17",
+      "type": "use",
+      "text": "Use it for one second in the ordinary way, still hidden."
+    },
+    {
+      "id": "use-18",
+      "type": "use",
+      "text": "Show the face you pull when you find it."
+    },
+    {
+      "id": "use-19",
+      "type": "use",
+      "text": "Mime hanging it up, if it can hang, without leaving your seat."
+    },
+    {
+      "id": "use-20",
+      "type": "use",
+      "text": "Pretend it is brand new and you are checking it."
+    },
+    {
+      "id": "use-21",
+      "type": "use",
+      "text": "Show how you would carry it, while you stay seated."
+    },
+    {
+      "id": "use-22",
+      "type": "use",
+      "text": "Wipe it once with a dry hand."
+    },
+    {
+      "id": "use-23",
+      "type": "use",
+      "text": "Show the first move of using it."
+    },
+    {
+      "id": "use-24",
+      "type": "use",
+      "text": "Pretend to lose it and find it again in your lap."
+    },
+    {
+      "id": "use-25",
+      "type": "use",
+      "text": "Hold it up behind the wall the way you would show it off, without it clearing the wall."
+    },
+    {
+      "id": "use-26",
+      "type": "use",
+      "text": "Mime putting it back where it lives."
+    },
+    {
+      "id": "use-27",
+      "type": "use",
+      "text": "Show the grip you use when you are being careful."
+    },
+    {
+      "id": "use-28",
+      "type": "use",
+      "text": "Pretend to lend it, then change your mind."
+    }
+  ]
+}
