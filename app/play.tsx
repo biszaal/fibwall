@@ -9,6 +9,7 @@ import { playerName } from '../src/game/machine';
 import { toSharedState } from '../src/game/public';
 import { useSession } from '../src/session/Session';
 import { Button, Stack } from '../src/ui/components';
+import { Frame } from '../src/ui/frame';
 import { HoldToReveal } from '../src/ui/HoldToReveal';
 import {
   ClaimsPhase,
@@ -74,6 +75,8 @@ export default function PlayScreen() {
   const roundNumber = shared.roundIndex + 1;
   const roundText =
     shared.rounds === 'endless' ? `Round ${roundNumber}` : `Round ${roundNumber} of ${shared.rounds}`;
+  const filming = session.settings.filmingMode;
+  const moment = shared.phase === 'reveal' || shared.phase === 'finished';
 
   let body = null;
   if (needsPass && shared.secretTurnId) {
@@ -109,19 +112,21 @@ export default function PlayScreen() {
   }
 
   return (
-    <View style={[ui.screen, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}>
-      <View style={ui.column}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <Text style={ui.soft}>{shared.phase === 'finished' ? 'Done' : roundText}</Text>
-          <Pressable accessibilityRole="button" onPress={() => setLeaveAsk(true)}>
-            <Text style={ui.soft}>Leave</Text>
-          </Pressable>
-        </View>
+    <View style={{ flex: 1 }}>
+      <Frame filming={filming} moment={moment}>
+        {filming && moment ? null : (
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, minHeight: 44 }}>
+            <Text style={ui.soft}>{shared.phase === 'finished' ? 'Done' : roundText}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel="Leave the game" onPress={() => setLeaveAsk(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={ui.soft}>Leave</Text>
+            </Pressable>
+          </View>
+        )}
         {session.message ? (
           <Text style={[ui.body, { color: theme.danger, marginBottom: 12 }]}>{session.message}</Text>
         ) : null}
         <View style={{ flex: 1 }}>{body}</View>
-      </View>
+      </Frame>
       {leaveAsk ? (
         <View
           style={{
@@ -195,6 +200,7 @@ function SecretStep({
           setPassed(false);
           setRevealed(false);
         }}
+        style={{ minHeight: 44, justifyContent: 'center' }}
       >
         <Text style={[ui.body, { fontWeight: '700' }]}>Hide</Text>
       </Pressable>

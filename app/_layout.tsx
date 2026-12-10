@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { SessionProvider, useSession } from '../src/session/Session';
+import { OrientationGate } from '../src/ui/orientation';
 import { theme } from '../src/ui/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -22,6 +23,7 @@ function SplashGate({ children }: { children: ReactNode }) {
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: theme.paper }}>
+      <OrientationGate />
       <SessionProvider>
         <SplashGate>
           <StatusBar style="dark" />

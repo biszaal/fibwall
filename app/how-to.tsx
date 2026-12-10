@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, Text } from 'react-native';
 
 import { Button, Stack } from '../src/ui/components';
+import { Frame } from '../src/ui/frame';
 import { ui } from '../src/ui/theme';
 
 const steps = [
@@ -17,10 +17,9 @@ const steps = [
 
 export default function HowToScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   return (
-    <View style={[ui.screen, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }]}>
-      <ScrollView contentContainerStyle={[ui.column, { gap: 16 }]}>
+    <Frame>
+      <ScrollView contentContainerStyle={{ gap: 16, paddingBottom: 12 }}>
         <Text accessibilityRole="header" style={ui.title}>
           How a round works
         </Text>
@@ -38,6 +37,6 @@ export default function HowToScreen() {
         </Text>
         <Button label="Back" onPress={() => router.back()} />
       </ScrollView>
-    </View>
+    </Frame>
   );
 }

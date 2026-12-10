@@ -3,7 +3,7 @@
     "name": "Fibwall",
     "slug": "fibwall",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "fibwall",
     "userInterfaceStyle": "light",
@@ -13,6 +13,7 @@
       "bundleIdentifier": "com.biszaal.fibwall",
       "buildNumber": "1",
       "supportsTablet": true,
+      "requireFullScreen": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -47,7 +48,13 @@
           "imageWidth": 180
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "ALL"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

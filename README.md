@@ -56,6 +56,7 @@ Rules and the blocklist are in `src/content/RULES.md` and `src/content/blocklist
 - [ ] Fib covers feel believable in a real room
 - [ ] The share card posts to TikTok, Instagram Stories, and WhatsApp, and cancel returns cleanly
 - [ ] It is more fun than playing with no phone
+- [ ] iPad portrait, landscape, rotation mid-round, Split View, and Filming mode (see the full list)
 
 The full device list is in `docs/DEVICE_TEST_CHECKLIST.md`. Store copy is in `docs/STORE_LISTING.md`. Decisions made while Bishal was away are in `docs/DECISIONS.md`.
 

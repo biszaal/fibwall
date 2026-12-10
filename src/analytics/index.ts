@@ -1,8 +1,11 @@
 /**
  * PostHog stays off in this version. Do not install posthog-react-native yet.
+ * If it is switched on later, session replay and autocapture stay off.
  * Names and typed claims are not event properties.
  */
 export const ANALYTICS_ENABLED = false;
+export const SESSION_REPLAY_ENABLED = false;
+export const AUTOCAPTURE_ENABLED = false;
 
 export const ALLOWED_EVENTS = {
   app_opened: [],
@@ -10,6 +13,8 @@ export const ALLOWED_EVENTS = {
   round_finished: ['mode', 'fooled_count', 'correct_count'],
   game_finished: ['mode', 'rounds'],
   share_opened: ['card'],
+  result_shared: ['card', 'method'],
+  filming_mode_toggled: ['enabled'],
   settings_changed: ['setting'],
 } as const;
 

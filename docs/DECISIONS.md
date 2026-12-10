@@ -9,7 +9,7 @@ Written while Bishal is away, 30 Nov 2026. The Notion plan and the build brief a
 - Reanimated and the Worklets babel plugin are installed so a development build matches the sister app. The hold control uses `Pressable` and `requestAnimationFrame`. The timing rule itself is a pure function with tests.
 - Development builds, not Expo Go. `expo-dev-client` is installed. EAS profiles: `development`, `preview`, `production`.
 - iOS image is `macos-tahoe-26.6-xcode-27.1` on every profile. If EAS rejects that image, switch it to the `xcode-26.6` image and note the date here.
-- Light theme only. The paper-and-ink screens stay readable, and a dark theme can wait. Tablets are supported; the column stays at 520 points so a large screen still reads as a phone passed around a table.
+- Light theme only. The paper-and-ink screens stay readable, and a dark theme can wait. Tablet layout is described under 10 Dec 2026.
 - No sound. The brief does not ask for it, and an audio module is out of bounds.
 
 ## Game
@@ -47,3 +47,16 @@ Written while Bishal is away, 30 Nov 2026. The Notion plan and the build brief a
 - The app reads `src/content/*.json`, each with `"locale": "en-GB"`, so another language can be a second file later.
 - Edit `scripts/build-content.mjs` and run `node scripts/build-content.mjs`. Then `npm test`.
 - The word “lighter” is not blocked on its own, because a fetch card says “lighter than a mug”. A cigarette lighter is blocked as a phrase. “A rolling pin” was renamed to “a short wooden roller” so the word “pin” can stay blocked.
+
+## Tablet, filming, and sharing (10 Dec 2026)
+
+- `ios.supportsTablet` stays true. `ios.requireFullScreen` is false so iPad Split View and Slide Over can resize the window. The layout uses `useWindowDimensions`, so a narrower split reflows.
+- Phones stay portrait. `app.json` orientation is `default` so a tablet is allowed to rotate, and `expo-screen-orientation` locks a phone to `PORTRAIT_UP` at runtime. A tablet, including an Android tablet whose shorter side is at least 600 points, is locked to `ALL`, which includes upside down.
+- The iPad is not drawn as two upside-down halves. A secret on one half would face the other player. Landscape is the wide layout: home and setup use two columns from 768 points, secret screens stay one column, and the person whose turn it is turns the iPad toward themselves. That is the face-to-face setup without showing both secrets at once.
+- Breakpoints are compact under 768, regular from 768, expanded from 1024. The centred column is 520, 720, or 960 points. Type scale is 1, 1.2, and 1.35. Touch targets are 44, 52, and 64 points, and nothing is under 44.
+- Key moments (home hook, reveal, final score) stay out of the TikTok overlay zones: top 8%, right 15%, bottom 20% of the frame. The left edge uses the device safe area, with at least 16 points of padding. Those three numbers are the ones to check on a recording.
+- Filming mode, in Settings, hides the round header on the reveal and the final score, enlarges the type (at least 1.45×), and letterboxes a 9:16 frame inside those overlay zones. It does not open the camera or record. No new permissions.
+- The reveal and the final score stay on screen until someone taps. They do not advance on a timer.
+- Share result still captures a 1080×1920 PNG with `react-native-view-shot` and `expo-sharing`, and deletes the file afterwards. If the image sheet is unavailable, the same result is offered as plain text through the system share sheet. Cancel does not fall through to text.
+- `result_shared` `{card, method}` and `filming_mode_toggled` `{enabled}` are allowlisted on the existing analytics wrapper. The wrapper still no-ops. Session replay and autocapture stay off, and `posthog-react-native` is still not installed.
+- The first-run clock stays 90 seconds and the round count stays 5, as in the original brief. A filmed round can be set to 30 or 60 seconds. Bishal can change the default if a short clock should be the one new players see.

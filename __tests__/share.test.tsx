@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react-native';
 import { File } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { StyleSheet } from 'react-native';
+import { Share, StyleSheet } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { CARD_HEIGHT, CARD_WIDTH, GameCard, RoundCard } from '../src/share/cards';
-import { captureAndShare } from '../src/share/capture';
+import { captureAndShare, shareResult } from '../src/share/capture';
 
 jest.mock('expo-file-system', () => ({
   File: jest.fn().mockImplementation((uri: string) => ({
@@ -98,5 +98,21 @@ describe('capture', () => {
     );
     expect(files.length).toBeGreaterThanOrEqual(2);
     for (const file of files) expect(file.delete).toHaveBeenCalled();
+  });
+
+  test('falls back to plain text when the image sheet is unavailable', async () => {
+    (Sharing.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
+    const shareText = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+    await expect(shareResult({ current: null }, 'Share Fibwall', 'Fibwall\nAva got caught')).resolves.toBe('text');
+    expect(shareText).toHaveBeenCalledWith({ message: 'Fibwall\nAva got caught' });
+    shareText.mockRestore();
+  });
+
+  test('does not fall back to text when the image sheet is cancelled', async () => {
+    (Sharing.shareAsync as jest.Mock).mockRejectedValueOnce(new Error('dismissed'));
+    const shareText = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+    await expect(shareResult({ current: null }, 'Share Fibwall', 'Fibwall')).resolves.toBe('cancelled');
+    expect(shareText).not.toHaveBeenCalled();
+    shareText.mockRestore();
   });
 });
