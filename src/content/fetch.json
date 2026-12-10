@@ -1,0 +1,337 @@
+{
+  "locale": "en-GB",
+  "cards": [
+    {
+      "id": "fetch-01",
+      "text": "Something blue."
+    },
+    {
+      "id": "fetch-02",
+      "text": "Something red."
+    },
+    {
+      "id": "fetch-03",
+      "text": "Something green."
+    },
+    {
+      "id": "fetch-04",
+      "text": "Something yellow."
+    },
+    {
+      "id": "fetch-05",
+      "text": "Something black."
+    },
+    {
+      "id": "fetch-06",
+      "text": "Something white."
+    },
+    {
+      "id": "fetch-07",
+      "text": "Something grey."
+    },
+    {
+      "id": "fetch-08",
+      "text": "Something orange."
+    },
+    {
+      "id": "fetch-09",
+      "text": "Something purple."
+    },
+    {
+      "id": "fetch-10",
+      "text": "Something with a pattern."
+    },
+    {
+      "id": "fetch-11",
+      "text": "Something wooden."
+    },
+    {
+      "id": "fetch-12",
+      "text": "Something made of paper."
+    },
+    {
+      "id": "fetch-13",
+      "text": "Something made of cloth."
+    },
+    {
+      "id": "fetch-14",
+      "text": "Something plastic."
+    },
+    {
+      "id": "fetch-15",
+      "text": "Something smaller than your palm."
+    },
+    {
+      "id": "fetch-16",
+      "text": "Something lighter than a mug."
+    },
+    {
+      "id": "fetch-17",
+      "text": "Something with writing on it."
+    },
+    {
+      "id": "fetch-18",
+      "text": "Something that rattles."
+    },
+    {
+      "id": "fetch-19",
+      "text": "Something that clicks."
+    },
+    {
+      "id": "fetch-20",
+      "text": "Something that bends."
+    },
+    {
+      "id": "fetch-21",
+      "text": "Something round."
+    },
+    {
+      "id": "fetch-22",
+      "text": "Something flat."
+    },
+    {
+      "id": "fetch-23",
+      "text": "Something with a lid."
+    },
+    {
+      "id": "fetch-24",
+      "text": "Something with a button."
+    },
+    {
+      "id": "fetch-25",
+      "text": "Something with a zip."
+    },
+    {
+      "id": "fetch-26",
+      "text": "Something you can fold."
+    },
+    {
+      "id": "fetch-27",
+      "text": "Something you can balance on two fingers."
+    },
+    {
+      "id": "fetch-28",
+      "text": "Something that fits in a closed fist."
+    },
+    {
+      "id": "fetch-29",
+      "text": "Something longer than your hand."
+    },
+    {
+      "id": "fetch-30",
+      "text": "Something shorter than a pencil."
+    },
+    {
+      "id": "fetch-31",
+      "text": "Something from a desk."
+    },
+    {
+      "id": "fetch-32",
+      "text": "Something from a drawer."
+    },
+    {
+      "id": "fetch-33",
+      "text": "Something from a shelf you can carry in one hand."
+    },
+    {
+      "id": "fetch-34",
+      "text": "Something from a cupboard that you can shake."
+    },
+    {
+      "id": "fetch-35",
+      "text": "Something from a coat pocket."
+    },
+    {
+      "id": "fetch-36",
+      "text": "Something from a bag."
+    },
+    {
+      "id": "fetch-37",
+      "text": "Something from the hallway."
+    },
+    {
+      "id": "fetch-38",
+      "text": "Something soft from the bedroom."
+    },
+    {
+      "id": "fetch-39",
+      "text": "Something from the bathroom that you can tap on a table."
+    },
+    {
+      "id": "fetch-40",
+      "text": "Something from the kitchen that fits in one hand and can be tapped."
+    },
+    {
+      "id": "fetch-41",
+      "text": "Something from the sitting room."
+    },
+    {
+      "id": "fetch-42",
+      "text": "Something from a windowsill that can take a tap."
+    },
+    {
+      "id": "fetch-43",
+      "text": "Something you last used yesterday."
+    },
+    {
+      "id": "fetch-44",
+      "text": "Something with a loop or a handle."
+    },
+    {
+      "id": "fetch-45",
+      "text": "Something that is more than one colour."
+    },
+    {
+      "id": "fetch-46",
+      "text": "Something in a warm colour."
+    },
+    {
+      "id": "fetch-47",
+      "text": "Something in a cool colour."
+    },
+    {
+      "id": "fetch-48",
+      "text": "Something from a board game."
+    },
+    {
+      "id": "fetch-49",
+      "text": "Something from a stationery pot."
+    },
+    {
+      "id": "fetch-50",
+      "text": "Something clean and dry from the laundry."
+    },
+    {
+      "id": "fetch-51",
+      "text": "Something from a bedside table."
+    },
+    {
+      "id": "fetch-52",
+      "text": "Something you can hide in a sleeve."
+    },
+    {
+      "id": "fetch-53",
+      "text": "Something with a cap."
+    },
+    {
+      "id": "fetch-54",
+      "text": "Something hollow."
+    },
+    {
+      "id": "fetch-55",
+      "text": "Something soft enough to squash a little."
+    },
+    {
+      "id": "fetch-56",
+      "text": "Something hard enough to tap."
+    },
+    {
+      "id": "fetch-57",
+      "text": "Something from a craft box."
+    },
+    {
+      "id": "fetch-58",
+      "text": "Something with a label."
+    },
+    {
+      "id": "fetch-59",
+      "text": "Something you can read one word on."
+    },
+    {
+      "id": "fetch-60",
+      "text": "One thing from a pair. Bring one."
+    },
+    {
+      "id": "fetch-61",
+      "text": "Something from under the sofa that you can hold comfortably."
+    },
+    {
+      "id": "fetch-62",
+      "text": "Something you would not mind tapping on the table."
+    },
+    {
+      "id": "fetch-63",
+      "text": "Something you would still want tomorrow."
+    },
+    {
+      "id": "fetch-64",
+      "text": "Something from a toy box."
+    },
+    {
+      "id": "fetch-65",
+      "text": "Something with stripes."
+    },
+    {
+      "id": "fetch-66",
+      "text": "Something with spots."
+    },
+    {
+      "id": "fetch-67",
+      "text": "Something you can name in two words."
+    },
+    {
+      "id": "fetch-68",
+      "text": "Something that closes."
+    },
+    {
+      "id": "fetch-69",
+      "text": "Something that opens."
+    },
+    {
+      "id": "fetch-70",
+      "text": "Something you have owned for more than a year."
+    },
+    {
+      "id": "fetch-71",
+      "text": "Something with a tassel or a fringe."
+    },
+    {
+      "id": "fetch-72",
+      "text": "Something you can cover with one hand."
+    },
+    {
+      "id": "fetch-73",
+      "text": "Something with a logo."
+    },
+    {
+      "id": "fetch-74",
+      "text": "Something that rolls a short way."
+    },
+    {
+      "id": "fetch-75",
+      "text": "Something with stitching."
+    },
+    {
+      "id": "fetch-76",
+      "text": "Something from a shelf by the door."
+    },
+    {
+      "id": "fetch-77",
+      "text": "Something you can slip into a pocket."
+    },
+    {
+      "id": "fetch-78",
+      "text": "A spare of something you already own. Bring the spare."
+    },
+    {
+      "id": "fetch-79",
+      "text": "Something with a ribbon on it."
+    },
+    {
+      "id": "fetch-80",
+      "text": "Something you can hide behind this phone."
+    },
+    {
+      "id": "fetch-81",
+      "text": "Something with a seam."
+    },
+    {
+      "id": "fetch-82",
+      "text": "Something from a box on a shelf."
+    },
+    {
+      "id": "fetch-83",
+      "text": "Something you can pass under the wall for one second, then pull back."
+    }
+  ]
+}
