@@ -60,7 +60,11 @@
       "typedRoutes": true
     },
     "extra": {
-      "privacy": "Names and typed claims stay in memory for the game only. Analytics are off."
-    }
+      "privacy": "Names and typed claims stay in memory for the game only. Analytics are off.",
+      "eas": {
+        "projectId": "664733f3-e337-413f-b8ec-3200db99bd6e"
+      }
+    },
+    "owner": "biszaaltech"
   }
 }
