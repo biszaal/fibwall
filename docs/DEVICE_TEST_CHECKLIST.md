@@ -51,7 +51,18 @@ Play a duel with two people who have not seen the app. Then a hot seat of three,
 
 - [ ] Large text does not break the setup, the hold button, or the clock.
 - [ ] The hold control and the main buttons have a VoiceOver / TalkBack label.
-- [ ] A tablet shows the same column, portrait, without a stretched layout.
+- [ ] A tablet is not a stretched phone. Home and setup use two columns when the window is wide.
+
+## iPad and Android tablet
+
+- [ ] iPhone and a small Android phone stay in portrait, even if you turn them.
+- [ ] iPad portrait and landscape both lay out. An Android tablet rotates as well.
+- [ ] Turning the iPad mid-round does not show a secret, drop the score, or restart the round.
+- [ ] Split View and Slide Over reflow. A narrow split goes back to one column. Widening it brings the second column back.
+- [ ] An iPad laid flat can be turned toward either player, including upside down.
+- [ ] Filming mode hides the extra header on the reveal and the final score, enlarges the type, and letterboxes to 9:16. It does not ask for the camera.
+- [ ] The reveal and the final score stay up until you tap. They are readable on a screen recording and from a second phone filming both players. The caption, the right-hand buttons, and the top of the frame do not cover the result.
+- [ ] Share result opens the share sheet on iOS and on Android. Cancel returns cleanly. If the image sheet cannot open, the result is offered as plain text.
 
 ## The real question
 

@@ -1,11 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ClockSetting, FibChance, GameMode, RoundLength } from '../src/game/types';
 import { useSession } from '../src/session/Session';
 import { Button, Chip, Stack } from '../src/ui/components';
+import { Frame } from '../src/ui/frame';
+import { useLayout } from '../src/ui/layout';
 import { theme, ui } from '../src/ui/theme';
 
 const ROUND_OPTIONS: RoundLength[] = [3, 5, 7, 'endless'];
@@ -22,8 +23,9 @@ export default function SetupScreen() {
 
 function SetupForm({ mode }: { mode: GameMode }) {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const session = useSession();
+  const layout = useLayout();
+  const two = layout.columns === 2;
   const [names, setNames] = useState<string[]>(mode === 'hotSeat' ? ['', '', ''] : ['', '']);
   const [rounds, setRounds] = useState<RoundLength>(session.settings.rounds);
   const [clock, setClock] = useState<ClockSetting>(session.settings.clockSeconds);
@@ -57,17 +59,18 @@ function SetupForm({ mode }: { mode: GameMode }) {
   }
 
   return (
-    <View style={[ui.screen, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 }]}>
-      <ScrollView contentContainerStyle={[ui.column, { gap: 18, paddingBottom: 24 }]}>
+    <Frame>
+      <ScrollView contentContainerStyle={{ gap: 18, paddingBottom: 24 }}>
         <Text accessibilityRole="header" style={ui.title}>
           {mode === 'duel' ? 'Duel' : 'Hot seat'}
         </Text>
         <Text style={ui.soft}>
           {mode === 'duel'
             ? 'Two players. Both hide an object, both make a claim, both call it.'
-            : 'Three to six players. One hides an object. The rest call it. The seat moves on.'}
+            : 'Three to six players. One hides an object. The rest call it. The seat moves on. On a tablet, turn it toward whoever is looking.'}
         </Text>
-        <Stack gap={8}>
+        <View style={{ flexDirection: two ? 'row' : 'column', gap: 24 }}>
+        <Stack gap={8} style={{ flex: 1 }}>
           {names.map((name, index) => (
             <TextInput
               key={`player-${index + 1}`}
@@ -79,7 +82,7 @@ function SetupForm({ mode }: { mode: GameMode }) {
               placeholderTextColor={theme.inkSoft}
               maxLength={16}
               accessibilityLabel={`Name for player ${index + 1}`}
-              style={field}
+              style={[field, { minHeight: Math.max(52, layout.minTouch) }]}
             />
           ))}
           {mode === 'hotSeat' ? (
@@ -103,6 +106,7 @@ function SetupForm({ mode }: { mode: GameMode }) {
             </View>
           ) : null}
         </Stack>
+        <Stack gap={16} style={{ flex: 1 }}>
         <OptionRow label="Rounds">
           {ROUND_OPTIONS.map((option) => (
             <Chip
@@ -140,8 +144,10 @@ function SetupForm({ mode }: { mode: GameMode }) {
         {error ? <Text style={[ui.body, { color: theme.danger }]}>{error}</Text> : null}
         <Button label="Start" onPress={start} />
         <Button kind="ghost" label="Back" onPress={() => router.back()} />
+        </Stack>
+        </View>
       </ScrollView>
-    </View>
+    </Frame>
   );
 }
 

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { execFileSync } from 'node:child_process';
 
-import { ANALYTICS_ENABLED, track } from '../src/analytics';
+import { ANALYTICS_ENABLED, AUTOCAPTURE_ENABLED, SESSION_REPLAY_ENABLED, track } from '../src/analytics';
 import { loadCatalog } from '../src/content/load';
 import { suggestCovers } from '../src/game/covers';
 import { mulberry32 } from '../src/game/rng';
@@ -36,6 +36,11 @@ describe('content pack', () => {
 describe('analytics stub', () => {
   test('calls are no-ops and reject names or unknown props', () => {
     expect(ANALYTICS_ENABLED).toBe(false);
+    expect(SESSION_REPLAY_ENABLED).toBe(false);
+    expect(AUTOCAPTURE_ENABLED).toBe(false);
+    expect(() => track('result_shared', { card: 'round', method: 'text' })).not.toThrow();
+    expect(() => track('filming_mode_toggled', { enabled: true })).not.toThrow();
+    expect(() => track('result_shared', { name: 'Ava' } as never)).toThrow(/not allowed/);
     expect(() =>
       track('game_started', { mode: 'duel', player_count: 2, fib_chance: 50, fetch_cards: true }),
     ).not.toThrow();
@@ -55,8 +60,9 @@ describe('settings', () => {
     expect(merged).toEqual({ ...defaultSettings, haptics: false, fibChance: 25 });
     expect(JSON.stringify(merged)).not.toContain('Ava');
     expect(Object.keys(merged).sort()).toEqual(
-      ['clockSeconds', 'fetchCards', 'fibChance', 'haptics', 'mode', 'rounds'].sort(),
+      ['clockSeconds', 'fetchCards', 'fibChance', 'filmingMode', 'haptics', 'mode', 'rounds'].sort(),
     );
+    expect(merged.filmingMode).toBe(false);
   });
 
   test('round-trips on the device store', async () => {

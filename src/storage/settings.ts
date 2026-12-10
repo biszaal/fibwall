@@ -6,6 +6,7 @@ const KEY = 'fibwall.settings.v1';
 
 export interface StoredSettings {
   haptics: boolean;
+  filmingMode: boolean;
   mode: GameMode;
   rounds: RoundLength;
   clockSeconds: ClockSetting;
@@ -15,6 +16,7 @@ export interface StoredSettings {
 
 export const defaultSettings: StoredSettings = {
   haptics: true,
+  filmingMode: false,
   mode: 'duel',
   rounds: 5,
   clockSeconds: 90,
@@ -36,6 +38,7 @@ export function mergeSettings(stored: unknown): StoredSettings {
   const fibChance = record.fibChance;
   return {
     haptics: typeof record.haptics === 'boolean' ? record.haptics : defaultSettings.haptics,
+    filmingMode: typeof record.filmingMode === 'boolean' ? record.filmingMode : defaultSettings.filmingMode,
     mode: record.mode === 'hotSeat' ? 'hotSeat' : 'duel',
     rounds: rounds === 3 || rounds === 5 || rounds === 7 || rounds === 'endless' ? rounds : defaultSettings.rounds,
     clockSeconds: isClock(record.clockSeconds) ? record.clockSeconds : defaultSettings.clockSeconds,

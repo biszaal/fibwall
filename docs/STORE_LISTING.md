@@ -12,11 +12,11 @@ Pass-the-phone bluffing game
 
 ## Short description
 
-Two people, a wall, and a hidden object each. The phone deals who tells the truth, times the questions, and keeps the score.
+Two people, a wall, and a hidden object each. Can you catch the lie before the wall comes down?
 
 ## Full description
 
-Fibwall is a pass-the-phone game for two people, or for a group of three to six.
+Fibwall is a pass-the-phone game for two people, or for a group of three to six. Can you catch the lie before the wall comes down?
 
 You sit either side of a wall, a book, or a cereal box. Each of you has something hidden. The phone decides, in secret, whether you tell the truth or fib. If you fib, it suggests a cover that could pass for the real thing. You question each other, call truth or fib, then the wall comes down.
 
@@ -35,9 +35,13 @@ How a round works:
 - Each person locks truth or fib in private.
 - The phone shows the roles, the wall comes down, and the score updates.
 
-Made for a table, a sofa, or the floor.
+Made for a table, a sofa, or the floor. It runs on iPhone and iPad. On an iPad you can turn the screen, including laying it flat between two players. The layout uses the width it is given, including Split View.
 
 Biszaal Tech
+
+## iPad screenshots
+
+Provide a 13-inch iPad set as well as the phone shots. Use the iPad Pro 13-inch size, 2064 × 2752 pixels in portrait and 2752 × 2064 in landscape. Capture the real tablet layout, not a scaled-up phone. Include the home screen with the line “Can you catch the lie before the wall comes down?”, a landscape setup with two columns, and the large reveal.
 
 ## Privacy (for the forms, not for the listing blurb)
 

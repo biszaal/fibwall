@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ElementRef } from 'react';
-import { AppState, ScrollView, Text, TextInput, View } from 'react-native';
+import { AppState, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { track } from '../analytics';
 import { contentFamilies, objectsInFamily } from '../content/load';
@@ -19,8 +19,10 @@ import { rankScores, roundHeadline } from '../game/scoring';
 import type { GameState } from '../game/types';
 import { useSession } from '../session/Session';
 import { GameCard, RoundCard } from '../share/cards';
-import { captureAndShare } from '../share/capture';
+import { shareResult } from '../share/capture';
+import { gameShareText, roundShareText } from '../share/text';
 import { Button, Chip, Stack } from './components';
+import { useScale } from './frame';
 import { buzz } from './haptics';
 import { theme, ui } from './theme';
 
@@ -305,14 +307,46 @@ export function ReadyToReveal() {
 export function RevealPhase() {
   const session = useSession();
   const state = session.state;
+  const scale = useScale();
+  const [held, setHeld] = useState(true);
   if (!state?.round) return null;
   const round = state.round;
+  if (held) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Tap to go on"
+        onPress={() => setHeld(false)}
+        style={{ flex: 1, justifyContent: 'center', backgroundColor: theme.wall, borderRadius: 28, padding: 28, gap: 12 }}
+      >
+        {round.hiderIds.map((hiderId) => (
+          <View key={hiderId}>
+            <Text style={{ color: theme.truthSoft, fontSize: Math.round(22 * scale), fontWeight: '700' }}>
+              {playerName(state, hiderId)}
+            </Text>
+            <Text
+              style={{
+                color: round.roles[hiderId] === 'fib' ? theme.fibSoft : theme.card,
+                fontSize: Math.round(84 * scale),
+                lineHeight: Math.round(92 * scale),
+                fontWeight: '700',
+              }}
+            >
+              {round.roles[hiderId] === 'fib' ? 'FIB' : 'TRUTH'}
+            </Text>
+          </View>
+        ))}
+        <Text style={{ color: theme.card, fontSize: Math.round(36 * scale), fontWeight: '700' }}>Wall down!</Text>
+        <Text style={{ color: theme.truthSoft, fontSize: Math.round(18 * scale) }}>Tap to go on</Text>
+      </Pressable>
+    );
+  }
   return (
     <ScrollView contentContainerStyle={{ gap: 16, paddingBottom: 28 }}>
       {round.hiderIds.map((hiderId) => (
         <View key={hiderId} style={{ gap: 4 }}>
           <Text style={ui.soft}>{playerName(state, hiderId)}</Text>
-          <Text style={[ui.wordmark, { color: round.roles[hiderId] === 'fib' ? theme.fib : theme.truth }]}>
+          <Text style={[ui.wordmark, { color: round.roles[hiderId] === 'fib' ? theme.fib : theme.truth, fontSize: Math.round(42 * scale) }]}>
             {round.roles[hiderId] === 'fib' ? 'FIB' : 'TRUTH'}
           </Text>
         </View>
@@ -384,11 +418,14 @@ export function ScorePhase() {
       {note ? <Text style={ui.soft}>{note}</Text> : null}
       <Button
         kind="secondary"
-        label="Share this round"
+        label="Share result"
         onPress={() => {
           track('share_opened', { card: 'round' });
-          void captureAndShare(card, 'Share Fibwall').then((result) => {
-            if (result === 'unavailable') setNote('Sharing is not available on this phone.');
+          void shareResult(card, 'Share Fibwall', roundShareText(roundLabel(state), stories)).then((result) => {
+            if (result === 'image' || result === 'text') {
+              track('result_shared', { card: 'round', method: result });
+            }
+            if (result === 'text') setNote('Shared as text.');
           });
         }}
       />
@@ -408,14 +445,34 @@ export function ScorePhase() {
 export function FinalPhase({ onHome, onAgain }: { onHome: () => void; onAgain: () => void }) {
   const session = useSession();
   const state = session.state;
+  const scale = useScale();
   const card = useRef<ElementRef<typeof View>>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [held, setHeld] = useState(true);
   if (!state) return null;
   const rows = rankScores(state.config.players, state.scores);
   const modeLabel = state.config.mode === 'duel' ? 'Duel' : 'Hot seat';
+  if (held) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Tap to go on"
+        onPress={() => setHeld(false)}
+        style={{ flex: 1, justifyContent: 'center', backgroundColor: theme.wall, borderRadius: 28, padding: 28, gap: 8 }}
+      >
+        <Text style={{ color: theme.truthSoft, fontSize: Math.round(22 * scale), fontWeight: '700' }}>Final scores</Text>
+        {rows.map((row) => (
+          <Text key={row.id} style={{ color: theme.card, fontSize: Math.round(48 * scale), lineHeight: Math.round(56 * scale), fontWeight: '700' }}>
+            {`${row.name}  ${row.score}`}
+          </Text>
+        ))}
+        <Text style={{ color: theme.truthSoft, fontSize: Math.round(18 * scale), marginTop: 12 }}>Tap to go on</Text>
+      </Pressable>
+    );
+  }
   return (
     <Stack gap={14}>
-      <Text style={ui.title}>Final scores</Text>
+      <Text style={[ui.title, { fontSize: Math.round(34 * scale) }]}>Final scores</Text>
       {rows.map((row) => (
         <Text key={row.id} style={ui.title}>
           {`${row.place}. ${row.name}  ${row.score}`}
@@ -425,11 +482,14 @@ export function FinalPhase({ onHome, onAgain }: { onHome: () => void; onAgain: (
       {note ? <Text style={ui.soft}>{note}</Text> : null}
       <Button
         kind="secondary"
-        label="Share the scores"
+        label="Share result"
         onPress={() => {
           track('share_opened', { card: 'game' });
-          void captureAndShare(card, 'Share Fibwall').then((result) => {
-            if (result === 'unavailable') setNote('Sharing is not available on this phone.');
+          void shareResult(card, 'Share Fibwall', gameShareText(modeLabel, rows)).then((result) => {
+            if (result === 'image' || result === 'text') {
+              track('result_shared', { card: 'game', method: result });
+            }
+            if (result === 'text') setNote('Shared as text.');
           });
         }}
       />
