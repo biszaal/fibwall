@@ -60,4 +60,4 @@ Rules and the blocklist are in `src/content/RULES.md` and `src/content/blocklist
 
 The full device list is in `docs/DEVICE_TEST_CHECKLIST.md`. Store copy is in `docs/STORE_LISTING.md`. Decisions made while Bishal was away are in `docs/DECISIONS.md`.
 
-Fill in `STORE_URL` and `PRIVACY_POLICY_URL` in `src/share/links.ts` before submission. Store submission is a separate, manual step.
+Fill in `STORE_URL` in `src/share/links.ts` before submission. The privacy page is `site/privacy/index.html`; pushing a change to it on `main` republishes https://biszaal.github.io/fibwall/privacy/. Store submission is a separate, manual step.
