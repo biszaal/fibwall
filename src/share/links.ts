@@ -4,8 +4,5 @@
  */
 export const STORE_URL = '';
 
-/**
- * Replace with the hosted privacy page before store submission.
- * Until then the app shows the privacy note on the settings screen.
- */
-export const PRIVACY_POLICY_URL = '';
+/** The hosted privacy page, published from site/privacy/ by the Pages workflow. */
+export const PRIVACY_POLICY_URL = 'https://biszaal.github.io/fibwall/privacy/';

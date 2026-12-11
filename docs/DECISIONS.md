@@ -37,7 +37,7 @@ Written while Bishal is away, 30 Nov 2026. The Notion plan and the build brief a
 
 ## Share, privacy, analytics
 
-- `STORE_URL` and `PRIVACY_POLICY_URL` in `src/share/links.ts` are empty until Bishal has real pages. An empty store link is omitted from the card. Settings shows an in-app privacy note instead of a dead link.
+- `STORE_URL` in `src/share/links.ts` is empty until the store listing exists; an empty store link is omitted from the card. `PRIVACY_POLICY_URL` points at https://biszaal.github.io/fibwall/privacy/, published from `site/` by GitHub Pages (11 Dec 2026). Only `site/` is published, so the notes in `docs/` stay out of the website.
 - Share-card type does not scale. The PNG is a fixed 1080×1920 bitmap. On-screen type does scale.
 - PostHog is not installed. `src/analytics` allowlists the events from the brief and no-ops while `ANALYTICS_ENABLED` is false. Names and typed text are not properties.
 - Do not put the banned television-segment name, “Lie Detector”, or “TikTok” in the app name, the icon, or the store title. The content checker rejects those phrases.

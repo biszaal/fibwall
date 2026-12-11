@@ -52,7 +52,7 @@ Provide a 13-inch iPad set as well as the phone shots. Use the iPad Pro 13-inch 
 - Analytics are switched off in this version.
 - No camera. No microphone. No adverts. No purchases.
 
-The hosted privacy page is not ready. Do not submit until `PRIVACY_POLICY_URL` in `src/share/links.ts` points at a real page, and the settings screen links to it.
+Privacy policy URL: https://biszaal.github.io/fibwall/privacy/ (source: `site/privacy/index.html`, published by `.github/workflows/pages.yml`). Use it in App Store Connect and Play Console. Answer the App Store privacy details as "Data Not Collected" and the Play Data safety form as "no data collected or shared".
 
 ## Age
 
