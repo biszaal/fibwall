@@ -13,17 +13,9 @@ export function useScale(): number {
 
 /**
  * Centres a column, grows it on a tablet, and can letterbox to a 9:16 filming frame.
- * `moment` keeps the key line out of the TikTok overlay zones.
+ * Only Filming mode keeps clear of the TikTok overlay zones; normal play uses the whole screen.
  */
-export function Frame({
-  children,
-  filming = false,
-  moment = false,
-}: {
-  children: ReactNode;
-  filming?: boolean;
-  moment?: boolean;
-}) {
+export function Frame({ children, filming = false }: { children: ReactNode; filming?: boolean }) {
   const layout = useLayout();
   const insets = useSafeAreaInsets();
   const scale = filming ? filmingTypeScale(layout.typeScale) : layout.typeScale;
@@ -52,19 +44,15 @@ export function Frame({
     );
   }
 
-  const overlayTop = moment ? Math.round(layout.height * 0.08) : 0;
-  const overlayBottom = moment ? Math.round(layout.height * 0.2) : 0;
-  const overlayRight = moment ? Math.round(layout.width * 0.15) : 0;
-
   return (
     <ScaleContext.Provider value={scale}>
       <View
         style={{
           flex: 1,
           backgroundColor: theme.paper,
-          paddingTop: Math.max(insets.top, overlayTop) + (moment ? 0 : 12),
-          paddingBottom: Math.max(insets.bottom, overlayBottom) + (moment ? 0 : 12),
-          paddingRight: Math.max(insets.right, overlayRight),
+          paddingTop: insets.top + 12,
+          paddingBottom: insets.bottom + 12,
+          paddingRight: Math.max(insets.right, 16),
           paddingLeft: Math.max(insets.left, 16),
         }}
       >
