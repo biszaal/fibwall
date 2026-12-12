@@ -113,7 +113,7 @@ export default function PlayScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Frame filming={filming} moment={moment}>
+      <Frame filming={filming}>
         {filming && moment ? null : (
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, minHeight: 44 }}>
             <Text style={ui.soft}>{shared.phase === 'finished' ? 'Done' : roundText}</Text>
