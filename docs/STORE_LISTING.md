@@ -43,6 +43,10 @@ Biszaal Tech
 
 Provide a 13-inch iPad set as well as the phone shots. Use the iPad Pro 13-inch size, 2064 × 2752 pixels in portrait and 2752 × 2064 in landscape. Capture the real tablet layout, not a scaled-up phone. Include the home screen with the line “Can you catch the lie before the wall comes down?”, a landscape setup with two columns, and the large reveal.
 
+## Google Play feature graphic
+
+`store/feature-graphic.png`, 1024 × 500, no transparency, as Play requires. It is drawn from `store/feature-graphic.html` with the app's colours and the icon's mark. To change it, edit the HTML and run `node scripts/render-feature-graphic.mjs` (it uses Google Chrome, or the browser set in `CHROME`).
+
 ## Privacy (for the forms, not for the listing blurb)
 
 - No account.
