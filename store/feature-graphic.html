@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Fibwall — Google Play feature graphic</title>
+<!--
+  Google Play feature graphic, 1024 × 500. Colours and type follow src/ui/theme.ts,
+  and the mark uses the same geometry as scripts/render-icon.mjs.
+  Render with: node scripts/render-feature-graphic.mjs
+-->
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1024px;
+    height: 500px;
+    overflow: hidden;
+    background: #F6F0E6;
+    color: #1C1915;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  .frame {
+    position: relative;
+    width: 1024px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    gap: 52px;
+    padding: 0 72px;
+    box-sizing: border-box;
+  }
+  .floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    background: #E7DCCB;
+  }
+  .mark { position: relative; flex: 0 0 auto; width: 258px; height: 282px; }
+  .words { position: relative; flex: 1 1 auto; }
+  .wordmark {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    margin: 0 0 22px;
+  }
+  .hook {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    line-height: 50px;
+    white-space: nowrap;
+    margin: 0 0 24px;
+  }
+  .line {
+    font-size: 21px;
+    line-height: 30px;
+    white-space: nowrap;
+    color: #5E574C;
+    margin: 0;
+  }
+  .truth { color: #1F6F62; font-weight: 700; }
+  .fib { color: #C4622D; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="floor"></div>
+    <!-- Icon geometry from render-icon.mjs, cropped to x 272–752, y 250–774. -->
+    <svg class="mark" viewBox="262 240 500 544" aria-hidden="true">
+      <circle cx="390" cy="512" r="118" fill="#C4622D"/>
+      <circle cx="634" cy="512" r="118" fill="#1F6F62"/>
+      <rect x="456" y="250" width="26" height="524" rx="13" fill="#23483C"/>
+      <rect x="499" y="250" width="26" height="524" rx="13" fill="#23483C"/>
+      <rect x="542" y="250" width="26" height="524" rx="13" fill="#23483C"/>
+    </svg>
+    <div class="words">
+      <p class="wordmark">FIBWALL</p>
+      <p class="hook">Can you catch the lie<br>before the wall comes down?</p>
+      <p class="line">Pass-the-phone <span class="truth">truth</span> or <span class="fib">fib</span>, for 2 to 6 players.</p>
+    </div>
+  </div>
+</body>
+</html>
