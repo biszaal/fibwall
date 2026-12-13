@@ -54,6 +54,8 @@ Provide a 13-inch iPad set as well as the phone shots. Use the iPad Pro 13-inch 
 
 Privacy policy URL: https://biszaal.github.io/fibwall/privacy/ (source: `site/privacy/index.html`, published by `.github/workflows/pages.yml`). Use it in App Store Connect and Play Console. Answer the App Store privacy details as "Data Not Collected" and the Play Data safety form as "no data collected or shared".
 
+Support URL: https://biszaal.github.io/fibwall/support/ (source: `site/support/index.html`). Contact email on both pages: biszaalgames@gmail.com.
+
 ## Age
 
 4+ / Everyone. The pack is household objects and questions. Nothing sharp, hot, glass, edible, medical, or chemical. No pets or children as the subject of a card.
