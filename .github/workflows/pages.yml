@@ -1,6 +1,6 @@
 name: Pages
 
-# Publishes only the site/ folder (the privacy page) to GitHub Pages.
+# Publishes only the site/ folder (the privacy and support pages) to GitHub Pages.
 on:
   push:
     branches:
