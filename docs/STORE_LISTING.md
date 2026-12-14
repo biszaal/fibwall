@@ -47,6 +47,10 @@ Provide a 13-inch iPad set as well as the phone shots. Use the iPad Pro 13-inch 
 
 `store/feature-graphic.png`, 1024 × 500, no transparency, as Play requires. It is drawn from `store/feature-graphic.html` with the app's colours and the icon's mark. To change it, edit the HTML and run `node scripts/render-feature-graphic.mjs` (it uses Google Chrome, or the browser set in `CHROME`).
 
+## Google Play icon
+
+`store/play-icon.png`, 512 × 512 PNG, as Play requires. It is `assets/images/icon.png` scaled down, so it matches the app icon. Upload it square: Play rounds the corners itself. To make it again after the icon changes, run `sips -z 512 512 assets/images/icon.png --out store/play-icon.png`.
+
 ## Privacy (for the forms, not for the listing blurb)
 
 - No account.
