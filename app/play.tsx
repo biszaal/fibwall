@@ -11,6 +11,7 @@ import { useSession } from '../src/session/Session';
 import { Button, Stack } from '../src/ui/components';
 import { Frame } from '../src/ui/frame';
 import { HoldToReveal } from '../src/ui/HoldToReveal';
+import { PLAY_HEADER } from '../src/ui/layout';
 import {
   ClaimsPhase,
   FetchPhase,
@@ -115,7 +116,7 @@ export default function PlayScreen() {
     <View style={{ flex: 1 }}>
       <Frame filming={filming}>
         {filming && moment ? null : (
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, minHeight: 44 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: PLAY_HEADER.marginBottom, minHeight: PLAY_HEADER.minHeight }}>
             <Text style={ui.soft}>{shared.phase === 'finished' ? 'Done' : roundText}</Text>
             <Pressable accessibilityRole="button" accessibilityLabel="Leave the game" onPress={() => setLeaveAsk(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
               <Text style={ui.soft}>Leave</Text>

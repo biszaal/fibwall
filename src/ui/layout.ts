@@ -26,10 +26,76 @@ export function contentMaxWidth(size: SizeClass): number {
   return 520;
 }
 
-export function typeScaleFor(size: SizeClass): number {
-  if (size === 'expanded') return 1.35;
-  if (size === 'regular') return 1.2;
-  return 1;
+/** Width steps. Height may only choose a lower one. */
+const TYPE_SCALE = { compact: 1, regular: 1.2, expanded: 1.35 } as const;
+
+/**
+ * Height from which type may use the expanded step.
+ * 744 points is an iPad mini in landscape. A 10-inch tablet is taller than that
+ * on its side (about 800). A 7-inch tablet on its side is about 617, so it stays below.
+ */
+export const TYPE_HEIGHT = { expanded: 744 } as const;
+
+/**
+ * Type scale from the width class, capped by window height when height is passed.
+ * The height step is 1.2 below 744 points and 1.35 from there. It does not drop to 1:
+ * a phone in landscape is shorter than a 7-inch tablet, and its width scale is already
+ * 1 or 1.2, so the lower height step leaves phones, iPads, and 10-inch tablets unchanged.
+ * Omit height to get the width scale on its own.
+ */
+export function typeScaleFor(size: SizeClass, height?: number): number {
+  const byWidth = TYPE_SCALE[size];
+  if (typeof height !== 'number' || !(height > 0)) return byWidth;
+  const byHeight = height >= TYPE_HEIGHT.expanded ? TYPE_SCALE.expanded : TYPE_SCALE.regular;
+  return Math.min(byWidth, byHeight);
+}
+
+/** Line sizes for the reveal card, before scale. Role already used a 92-point line. */
+export const REVEAL_HOLD_TYPE = {
+  name: { size: 22, line: 26 },
+  role: { size: 84, line: 92 },
+  wall: { size: 36, line: 42 },
+  tap: { size: 18, line: 22 },
+} as const;
+
+export function revealHoldText(
+  scale: number,
+  part: keyof typeof REVEAL_HOLD_TYPE,
+): { fontSize: number; lineHeight: number; includeFontPadding: false } {
+  const base = REVEAL_HOLD_TYPE[part];
+  return {
+    fontSize: Math.round(base.size * scale),
+    lineHeight: Math.round(base.line * scale),
+    includeFontPadding: false,
+  };
+}
+
+/**
+ * Tighter card spacing only when height has pulled the scale below the width step.
+ * A short phone keeps the original padding, because its width scale was already small.
+ */
+export function revealHoldSpace(width: number, height: number): { padding: number; gap: number } {
+  const size = sizeClassForWidth(width);
+  if (height > 0 && typeScaleFor(size, height) < typeScaleFor(size)) return { padding: 20, gap: 10 };
+  return { padding: 28, gap: 12 };
+}
+
+/** Extra inset Frame adds inside the safe area during normal play. */
+export const FRAME_PADDING = { vertical: 12, horizontal: 16 } as const;
+
+/** Round header on the play screen. Filming mode hides it on the reveal and the final score. */
+export const PLAY_HEADER = { minHeight: 44, marginBottom: 16 } as const;
+
+/** Vertical room left for the reveal card after the safe area, the frame padding, and the round header. */
+export function revealCardBudget(windowHeight: number, insets: { top: number; bottom: number }): number {
+  return (
+    windowHeight -
+    insets.top -
+    insets.bottom -
+    FRAME_PADDING.vertical * 2 -
+    PLAY_HEADER.minHeight -
+    PLAY_HEADER.marginBottom
+  );
 }
 
 /** Filming mode enlarges the key line so a second phone can read it. */
@@ -114,7 +180,7 @@ export function useLayout() {
     sizeClass,
     tablet,
     maxWidth: contentMaxWidth(sizeClass),
-    typeScale: typeScaleFor(sizeClass),
+    typeScale: typeScaleFor(sizeClass, window.height),
     minTouch: touchTargetFor(sizeClass),
     columns: columnCountFor(sizeClass, false),
   };

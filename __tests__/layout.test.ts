@@ -9,6 +9,7 @@ import {
   filmingTypeScale,
   letterbox9x16,
   orientationLockName,
+  revealHoldSpace,
   sizeClassForWidth,
   tiktokInsets,
   touchTargetFor,
@@ -42,6 +43,8 @@ describe('tablet layout', () => {
 
   test('type grows on a tablet and every target is at least 44 points', () => {
     expect(typeScaleFor('compact')).toBe(1);
+    expect(typeScaleFor('regular')).toBe(1.2);
+    expect(typeScaleFor('expanded')).toBe(1.35);
     expect(typeScaleFor('regular')).toBeGreaterThan(1);
     expect(typeScaleFor('expanded')).toBeGreaterThan(typeScaleFor('regular'));
     expect(filmingTypeScale(1)).toBeGreaterThan(1);
@@ -79,6 +82,50 @@ describe('tablet layout', () => {
     expect(frame.left + frame.width).toBeLessThanOrEqual(1366 * (1 - 0.15) + 1);
     expect(frame.top + frame.height).toBeLessThanOrEqual(1024 * (1 - 0.2) + 1);
     expect(frame.width / frame.height).toBeCloseTo(9 / 16, 2);
+  });
+
+  test('phones, iPads and 10-inch tablets keep the width-only scale', () => {
+    const sizes: ReadonlyArray<readonly [string, number, number, number]> = [
+      ['iPhone SE portrait', 375, 667, 1],
+      ['iPhone SE landscape', 667, 375, 1],
+      ['iPhone portrait', 390, 844, 1],
+      ['iPhone landscape', 844, 390, 1.2],
+      ['large phone portrait', 430, 932, 1],
+      ['large phone landscape', 932, 430, 1.2],
+      ['Android phone portrait', 360, 800, 1],
+      ['Android phone landscape', 800, 360, 1.2],
+      ['iPad mini portrait', 744, 1133, 1],
+      ['iPad mini landscape', 1133, 744, 1.35],
+      ['iPad 10.2 portrait', 810, 1080, 1.2],
+      ['iPad 10.2 landscape', 1080, 810, 1.35],
+      ['iPad Pro 11 portrait', 834, 1194, 1.2],
+      ['iPad Pro 11 landscape', 1194, 834, 1.35],
+      ['iPad Pro 12.9 portrait', 1024, 1366, 1.35],
+      ['iPad Pro 12.9 landscape', 1366, 1024, 1.35],
+      ['10-inch tablet portrait', 800, 1280, 1.2],
+      ['10-inch tablet landscape', 1280, 800, 1.35],
+      ['7-inch tablet portrait', 617, 1097, 1],
+    ];
+    for (const [name, width, height, scale] of sizes) {
+      const size = sizeClassForWidth(width);
+      expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale });
+      expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale: typeScaleFor(size) });
+    }
+  });
+
+  test('a short wide window uses a smaller scale than width alone', () => {
+    const size = sizeClassForWidth(1097);
+    expect(typeScaleFor(size)).toBe(1.35);
+    expect(typeScaleFor(size, 617)).toBe(1.2);
+    expect(typeScaleFor(size, 617)).toBeLessThan(typeScaleFor(size));
+    expect(typeScaleFor('expanded', 743)).toBe(1.2);
+    expect(typeScaleFor('expanded', 744)).toBe(1.35);
+    expect(revealHoldSpace(1097, 617)).toEqual({ padding: 20, gap: 10 });
+    expect(revealHoldSpace(390, 844)).toEqual({ padding: 28, gap: 12 });
+    expect(revealHoldSpace(375, 667)).toEqual({ padding: 28, gap: 12 });
+    expect(revealHoldSpace(844, 390)).toEqual({ padding: 28, gap: 12 });
+    expect(revealHoldSpace(1194, 834)).toEqual({ padding: 28, gap: 12 });
+    expect(revealHoldSpace(1280, 800)).toEqual({ padding: 28, gap: 12 });
   });
 });
 

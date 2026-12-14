@@ -24,6 +24,7 @@ import { gameShareText, roundShareText } from '../share/text';
 import { Button, Chip, Stack } from './components';
 import { useScale } from './frame';
 import { buzz } from './haptics';
+import { revealHoldSpace, revealHoldText, useLayout } from './layout';
 import { theme, ui } from './theme';
 
 function roundLabel(state: GameState): string {
@@ -308,37 +309,56 @@ export function RevealPhase() {
   const session = useSession();
   const state = session.state;
   const scale = useScale();
+  const { width, height } = useLayout();
+  const space = revealHoldSpace(width, height);
   const [held, setHeld] = useState(true);
   if (!state?.round) return null;
   const round = state.round;
+  const nameType = revealHoldText(scale, 'name');
+  const roleType = revealHoldText(scale, 'role');
+  const wallType = revealHoldText(scale, 'wall');
+  const tapType = revealHoldText(scale, 'tap');
   if (held) {
     return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Tap to go on"
-        onPress={() => setHeld(false)}
-        style={{ flex: 1, justifyContent: 'center', backgroundColor: theme.wall, borderRadius: 28, padding: 28, gap: 12 }}
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1 }}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
       >
-        {round.hiderIds.map((hiderId) => (
-          <View key={hiderId}>
-            <Text style={{ color: theme.truthSoft, fontSize: Math.round(22 * scale), fontWeight: '700' }}>
-              {playerName(state, hiderId)}
-            </Text>
-            <Text
-              style={{
-                color: round.roles[hiderId] === 'fib' ? theme.fibSoft : theme.card,
-                fontSize: Math.round(84 * scale),
-                lineHeight: Math.round(92 * scale),
-                fontWeight: '700',
-              }}
-            >
-              {round.roles[hiderId] === 'fib' ? 'FIB' : 'TRUTH'}
-            </Text>
-          </View>
-        ))}
-        <Text style={{ color: theme.card, fontSize: Math.round(36 * scale), fontWeight: '700' }}>Wall down!</Text>
-        <Text style={{ color: theme.truthSoft, fontSize: Math.round(18 * scale) }}>Tap to go on</Text>
-      </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Tap to go on"
+          onPress={() => setHeld(false)}
+          style={{
+            flexGrow: 1,
+            justifyContent: 'center',
+            backgroundColor: theme.wall,
+            borderRadius: 28,
+            padding: space.padding,
+            gap: space.gap,
+          }}
+        >
+          {round.hiderIds.map((hiderId) => (
+            <View key={hiderId}>
+              <Text style={{ color: theme.truthSoft, fontWeight: '700', ...nameType }}>
+                {playerName(state, hiderId)}
+              </Text>
+              <Text
+                style={{
+                  color: round.roles[hiderId] === 'fib' ? theme.fibSoft : theme.card,
+                  fontWeight: '700',
+                  ...roleType,
+                }}
+              >
+                {round.roles[hiderId] === 'fib' ? 'FIB' : 'TRUTH'}
+              </Text>
+            </View>
+          ))}
+          <Text style={{ color: theme.card, fontWeight: '700', ...wallType }}>Wall down!</Text>
+          <Text style={{ color: theme.truthSoft, ...tapType }}>Tap to go on</Text>
+        </Pressable>
+      </ScrollView>
     );
   }
   return (
