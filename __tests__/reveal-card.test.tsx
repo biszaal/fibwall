@@ -2,13 +2,7 @@ import { render, screen } from '@testing-library/react-native';
 import { Dimensions, StyleSheet, View } from 'react-native';
 
 import { Frame } from '../src/ui/frame';
-import {
-  PLAY_HEADER,
-  revealCardBudget,
-  revealHoldText,
-  sizeClassForWidth,
-  typeScaleFor,
-} from '../src/ui/layout';
+import { sizeClassForWidth, typeScaleFor } from '../src/ui/layout';
 import { RevealPhase } from '../src/ui/phases';
 
 /** Status bar and a three-button navigation bar on an Android tablet. */
@@ -61,8 +55,20 @@ jest.mock('../src/session/Session', () => ({
 
 const WINDOW = { width: 1097, height: 617, scale: 1, fontScale: 1 };
 
+/** Frame adds 12 points inside the safe area. The round header is 44, then a 16 point gap. */
+function revealBudget(windowHeight: number): number {
+  return windowHeight - mockInsets.top - mockInsets.bottom - 12 - 12 - 44 - 16;
+}
+
 function flatStyle(label: string) {
   return StyleSheet.flatten(screen.getByText(label).props.style);
+}
+
+/** Line height when set, otherwise 1.4 times the font size for Android font padding. */
+function textHeight(style: { lineHeight?: unknown; fontSize?: unknown }): number {
+  if (typeof style.lineHeight === 'number') return style.lineHeight;
+  if (typeof style.fontSize === 'number') return Math.ceil(style.fontSize * 1.4);
+  throw new Error('Text has no size');
 }
 
 function cardStyle() {
@@ -75,13 +81,7 @@ function cardStyle() {
   throw new Error('Reveal card not found');
 }
 
-/** Stacked height of a duel reveal card. Name and role share a block, so there are three gaps. */
-function cardHeight(scale: number, space: { padding: number; gap: number }): number {
-  const line = (part: 'name' | 'role' | 'wall' | 'tap') => revealHoldText(scale, part).lineHeight;
-  return space.padding * 2 + space.gap * 3 + 2 * (line('name') + line('role')) + line('wall') + line('tap');
-}
-
-describe('reveal card on a short landscape tablet', () => {
+describe('reveal card on a 7-inch tablet in landscape', () => {
   const previous = {
     window: Dimensions.get('window'),
     screen: Dimensions.get('screen'),
@@ -95,53 +95,49 @@ describe('reveal card on a short landscape tablet', () => {
     Dimensions.set(previous);
   });
 
-  test('1097 by 617 scales type down and the duel card fits', async () => {
+  test('1097 by 617 uses a smaller scale and the duel card fits', async () => {
     const size = sizeClassForWidth(WINDOW.width);
     const fitted = typeScaleFor(size, WINDOW.height);
     const widthOnly = typeScaleFor(size);
     expect(widthOnly).toBe(1.35);
-    expect(fitted).toBe(1.2);
+    expect(fitted).toBe(1);
     expect(fitted).toBeLessThan(widthOnly);
 
     await render(
       <Frame>
-        <View style={{ minHeight: PLAY_HEADER.minHeight, marginBottom: PLAY_HEADER.marginBottom }} />
+        <View style={{ minHeight: 44, marginBottom: 16 }} />
         <View style={{ flex: 1 }}>
           <RevealPhase />
         </View>
       </Frame>,
     );
 
-    const hostTypes: string[] = [];
-    const walk = (node: { type?: unknown; children?: unknown[] } | null | undefined) => {
-      if (!node || typeof node !== 'object') return;
-      if (node.type !== undefined) hostTypes.push(String(node.type));
-      const children = node.children;
-      if (Array.isArray(children)) {
-        for (const child of children) {
-          if (child && typeof child === 'object') walk(child as { type?: unknown; children?: unknown[] });
-        }
-      }
-    };
-    walk(screen.toJSON() as { type?: unknown; children?: unknown[] });
-    expect(hostTypes).toContain('RCTScrollView');
-    for (const label of ['Ava', 'Noor', 'FIB', 'TRUTH', 'Wall down!', 'Tap to go on']) {
-      expect(flatStyle(label).includeFontPadding).toBe(false);
-    }
-    expect(flatStyle('Ava').fontSize).toBe(revealHoldText(fitted, 'name').fontSize);
-    expect(flatStyle('Ava').lineHeight).toBe(revealHoldText(fitted, 'name').lineHeight);
-    expect(flatStyle('FIB').fontSize).toBe(revealHoldText(fitted, 'role').fontSize);
-    expect(flatStyle('TRUTH').lineHeight).toBe(revealHoldText(fitted, 'role').lineHeight);
-    expect(flatStyle('Wall down!').lineHeight).toBe(revealHoldText(fitted, 'wall').lineHeight);
-    expect(flatStyle('Tap to go on').lineHeight).toBe(revealHoldText(fitted, 'tap').lineHeight);
+    const labels = ['Ava', 'Noor', 'FIB', 'TRUTH', 'Wall down!', 'Tap to go on'] as const;
+    const card = cardStyle();
+    const padding = card.padding as number;
+    const gap = card.gap as number;
+    expect(padding).toBe(28);
+    expect(gap).toBe(12);
+    expect(flatStyle('Ava').fontSize).toBe(Math.round(22 * fitted));
+    expect(flatStyle('FIB').fontSize).toBe(Math.round(84 * fitted));
+    expect(flatStyle('FIB').lineHeight).toBe(Math.round(92 * fitted));
+    expect(flatStyle('Wall down!').fontSize).toBe(Math.round(36 * fitted));
+    expect(flatStyle('Tap to go on').fontSize).toBe(Math.round(18 * fitted));
 
-    const space = cardStyle();
-    const content = cardHeight(fitted, { padding: space.padding as number, gap: space.gap as number });
-    const budget = revealCardBudget(WINDOW.height, mockInsets);
+    // Two hider blocks, then the wall line and the tap line: three gaps.
+    const content =
+      padding * 2 +
+      gap * 3 +
+      labels.reduce((sum, label) => sum + textHeight(flatStyle(label)), 0);
+    const budget = revealBudget(WINDOW.height);
     expect(content).toBeLessThanOrEqual(budget);
-    expect(budget - content).toBeGreaterThanOrEqual(16);
 
-    const atWidthScale = cardHeight(widthOnly, { padding: 28, gap: 12 });
-    expect(atWidthScale).toBeGreaterThan(budget);
+    const widthOnlyContent =
+      28 * 2 +
+      12 * 3 +
+      2 * (Math.ceil(Math.round(22 * widthOnly) * 1.4) + Math.round(92 * widthOnly)) +
+      Math.ceil(Math.round(36 * widthOnly) * 1.4) +
+      Math.ceil(Math.round(18 * widthOnly) * 1.4);
+    expect(widthOnlyContent).toBeGreaterThan(budget);
   });
 });

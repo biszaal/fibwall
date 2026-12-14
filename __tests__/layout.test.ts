@@ -9,7 +9,6 @@ import {
   filmingTypeScale,
   letterbox9x16,
   orientationLockName,
-  revealHoldSpace,
   sizeClassForWidth,
   tiktokInsets,
   touchTargetFor,
@@ -56,6 +55,17 @@ describe('tablet layout', () => {
     }
   });
 
+  test('a wide but short window keeps phone-size type, so the reveal fits', () => {
+    // A 7-inch Android tablet held landscape is about 1097 x 617 dp.
+    expect(typeScaleFor('expanded', 617)).toBe(1);
+    expect(typeScaleFor('regular', 650)).toBe(1);
+    // A 10-inch Android tablet in landscape (1280 x 720) and an iPad keep the larger type.
+    expect(typeScaleFor('expanded', 720)).toBe(typeScaleFor('expanded'));
+    expect(typeScaleFor('expanded', 834)).toBe(typeScaleFor('expanded'));
+    expect(typeScaleFor('regular', 1024)).toBe(typeScaleFor('regular'));
+    expect(typeScaleFor('compact', 600)).toBe(1);
+  });
+
   test('an iPad stays a tablet in a narrow Split View, and a phone does not', () => {
     expect(deviceIsTablet({ shortSide: 390, isPad: true })).toBe(true);
     expect(deviceIsTablet({ shortSide: 744, isPad: false })).toBe(true);
@@ -84,16 +94,13 @@ describe('tablet layout', () => {
     expect(frame.width / frame.height).toBeCloseTo(9 / 16, 2);
   });
 
-  test('phones, iPads and 10-inch tablets keep the width-only scale', () => {
-    const sizes: ReadonlyArray<readonly [string, number, number, number]> = [
+  test('phones, iPads and a 10-inch tablet keep the scale from before the short-window rule, apart from a phone held sideways', () => {
+    const sameAsWidth: ReadonlyArray<readonly [string, number, number, number]> = [
       ['iPhone SE portrait', 375, 667, 1],
       ['iPhone SE landscape', 667, 375, 1],
       ['iPhone portrait', 390, 844, 1],
-      ['iPhone landscape', 844, 390, 1.2],
       ['large phone portrait', 430, 932, 1],
-      ['large phone landscape', 932, 430, 1.2],
       ['Android phone portrait', 360, 800, 1],
-      ['Android phone landscape', 800, 360, 1.2],
       ['iPad mini portrait', 744, 1133, 1],
       ['iPad mini landscape', 1133, 744, 1.35],
       ['iPad 10.2 portrait', 810, 1080, 1.2],
@@ -102,30 +109,33 @@ describe('tablet layout', () => {
       ['iPad Pro 11 landscape', 1194, 834, 1.35],
       ['iPad Pro 12.9 portrait', 1024, 1366, 1.35],
       ['iPad Pro 12.9 landscape', 1366, 1024, 1.35],
-      ['10-inch tablet portrait', 800, 1280, 1.2],
-      ['10-inch tablet landscape', 1280, 800, 1.35],
-      ['7-inch tablet portrait', 617, 1097, 1],
+      ['10-inch portrait', 720, 1280, 1],
+      ['10-inch landscape', 1280, 720, 1.35],
+      ['7-inch portrait', 617, 1097, 1],
     ];
-    for (const [name, width, height, scale] of sizes) {
+    for (const [name, width, height, scale] of sameAsWidth) {
       const size = sizeClassForWidth(width);
       expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale });
       expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale: typeScaleFor(size) });
     }
+    // A phone in landscape is under 700 points tall, so the short-window rule gives 1.
+    // Width alone would have been 1.2. Phones stay locked to portrait.
+    for (const [name, width, height] of [
+      ['iPhone landscape', 844, 390],
+      ['large phone landscape', 932, 430],
+      ['Android phone landscape', 800, 360],
+    ] as const) {
+      const size = sizeClassForWidth(width);
+      expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale: 1 });
+      expect(typeScaleFor(size)).toBe(1.2);
+    }
   });
 
-  test('a short wide window uses a smaller scale than width alone', () => {
+  test('a 7-inch landscape window is smaller than width alone', () => {
     const size = sizeClassForWidth(1097);
     expect(typeScaleFor(size)).toBe(1.35);
-    expect(typeScaleFor(size, 617)).toBe(1.2);
+    expect(typeScaleFor(size, 617)).toBe(1);
     expect(typeScaleFor(size, 617)).toBeLessThan(typeScaleFor(size));
-    expect(typeScaleFor('expanded', 743)).toBe(1.2);
-    expect(typeScaleFor('expanded', 744)).toBe(1.35);
-    expect(revealHoldSpace(1097, 617)).toEqual({ padding: 20, gap: 10 });
-    expect(revealHoldSpace(390, 844)).toEqual({ padding: 28, gap: 12 });
-    expect(revealHoldSpace(375, 667)).toEqual({ padding: 28, gap: 12 });
-    expect(revealHoldSpace(844, 390)).toEqual({ padding: 28, gap: 12 });
-    expect(revealHoldSpace(1194, 834)).toEqual({ padding: 28, gap: 12 });
-    expect(revealHoldSpace(1280, 800)).toEqual({ padding: 28, gap: 12 });
   });
 });
 

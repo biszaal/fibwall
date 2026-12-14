@@ -2,7 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 
-import { FRAME_PADDING, filmingFrame, filmingTypeScale, useLayout } from './layout';
+import { filmingFrame, filmingTypeScale, useLayout } from './layout';
 import { theme } from './theme';
 
 const ScaleContext = createContext(1);
@@ -50,10 +50,10 @@ export function Frame({ children, filming = false }: { children: ReactNode; film
         style={{
           flex: 1,
           backgroundColor: theme.paper,
-          paddingTop: insets.top + FRAME_PADDING.vertical,
-          paddingBottom: insets.bottom + FRAME_PADDING.vertical,
-          paddingRight: Math.max(insets.right, FRAME_PADDING.horizontal),
-          paddingLeft: Math.max(insets.left, FRAME_PADDING.horizontal),
+          paddingTop: insets.top + 12,
+          paddingBottom: insets.bottom + 12,
+          paddingRight: Math.max(insets.right, 16),
+          paddingLeft: Math.max(insets.left, 16),
         }}
       >
         <View style={{ width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center', flex: 1 }}>
