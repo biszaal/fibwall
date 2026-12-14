@@ -44,8 +44,6 @@ describe('tablet layout', () => {
     expect(typeScaleFor('compact')).toBe(1);
     expect(typeScaleFor('regular')).toBe(1.2);
     expect(typeScaleFor('expanded')).toBe(1.35);
-    expect(typeScaleFor('regular')).toBeGreaterThan(1);
-    expect(typeScaleFor('expanded')).toBeGreaterThan(typeScaleFor('regular'));
     expect(filmingTypeScale(1)).toBeGreaterThan(1);
     expect(touchTargetFor('compact')).toBe(MIN_TOUCH);
     expect(touchTargetFor('regular')).toBeGreaterThanOrEqual(MIN_TOUCH);
@@ -95,7 +93,7 @@ describe('tablet layout', () => {
   });
 
   test('phones, iPads and a 10-inch tablet keep the scale from before the short-window rule, apart from a phone held sideways', () => {
-    const sameAsWidth: ReadonlyArray<readonly [string, number, number, number]> = [
+    const sameAsWidth: readonly (readonly [string, number, number, number])[] = [
       ['iPhone SE portrait', 375, 667, 1],
       ['iPhone SE landscape', 667, 375, 1],
       ['iPhone portrait', 390, 844, 1],
