@@ -28,6 +28,11 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# Google Play service-account keys (kept on EAS or outside the repo)
+*service-account*.json
+google-play*.json
+pc-api-*.json
+
 # local env files
 .env*
 !.env.example
