@@ -26,7 +26,15 @@ export function contentMaxWidth(size: SizeClass): number {
   return 520;
 }
 
-export function typeScaleFor(size: SizeClass): number {
+/**
+ * Below this window height, in points, type stays phone size even on a wide window.
+ * A 7-inch Android tablet held landscape is about 1097 x 617: wide enough for the largest
+ * type, but then the reveal card overflows. A 10-inch tablet (720 tall) and every iPad clear it.
+ */
+export const SHORT_WINDOW_HEIGHT = 700;
+
+export function typeScaleFor(size: SizeClass, height: number = Infinity): number {
+  if (height < SHORT_WINDOW_HEIGHT) return 1;
   if (size === 'expanded') return 1.35;
   if (size === 'regular') return 1.2;
   return 1;
@@ -114,7 +122,7 @@ export function useLayout() {
     sizeClass,
     tablet,
     maxWidth: contentMaxWidth(sizeClass),
-    typeScale: typeScaleFor(sizeClass),
+    typeScale: typeScaleFor(sizeClass, window.height),
     minTouch: touchTargetFor(sizeClass),
     columns: columnCountFor(sizeClass, false),
   };

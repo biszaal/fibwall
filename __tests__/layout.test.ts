@@ -53,6 +53,17 @@ describe('tablet layout', () => {
     }
   });
 
+  test('a wide but short window keeps phone-size type, so the reveal fits', () => {
+    // A 7-inch Android tablet held landscape is about 1097 x 617 dp.
+    expect(typeScaleFor('expanded', 617)).toBe(1);
+    expect(typeScaleFor('regular', 650)).toBe(1);
+    // A 10-inch Android tablet in landscape (1280 x 720) and an iPad keep the larger type.
+    expect(typeScaleFor('expanded', 720)).toBe(typeScaleFor('expanded'));
+    expect(typeScaleFor('expanded', 834)).toBe(typeScaleFor('expanded'));
+    expect(typeScaleFor('regular', 1024)).toBe(typeScaleFor('regular'));
+    expect(typeScaleFor('compact', 600)).toBe(1);
+  });
+
   test('an iPad stays a tablet in a narrow Split View, and a phone does not', () => {
     expect(deviceIsTablet({ shortSide: 390, isPad: true })).toBe(true);
     expect(deviceIsTablet({ shortSide: 744, isPad: false })).toBe(true);
