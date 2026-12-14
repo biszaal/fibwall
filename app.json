@@ -11,7 +11,7 @@
     "ios": {
       "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.biszaal.fibwall",
-      "buildNumber": "3",
+      "buildNumber": "4",
       "supportsTablet": true,
       "requireFullScreen": false,
       "infoPlist": {
@@ -20,7 +20,7 @@
     },
     "android": {
       "package": "com.biszaal.fibwall",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#F6F0E6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
