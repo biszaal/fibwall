@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react-native';
 import { Dimensions, StyleSheet, View } from 'react-native';
 
+import type { GameState } from '../src/game/types';
 import { Frame } from '../src/ui/frame';
 import { sizeClassForWidth, typeScaleFor } from '../src/ui/layout';
 import { RevealPhase } from '../src/ui/phases';
@@ -12,45 +13,46 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => mockInsets,
 }));
 
+/** Checked against the real game state, so the test fails to compile if the shape changes. */
+const mockState = {
+  config: {
+    mode: 'duel',
+    players: [
+      { id: 'ava', name: 'Ava' },
+      { id: 'noor', name: 'Noor' },
+    ],
+    rounds: 5,
+    clockSeconds: 'off',
+    fibChance: 50,
+    fetchCards: false,
+    cardsPerPlayer: 3,
+  },
+  phase: 'reveal',
+  roundIndex: 0,
+  scores: {},
+  interrogationDeck: { draw: [], discard: [] },
+  fetchDeck: { draw: [], discard: [] },
+  summary: null,
+  round: {
+    hiderIds: ['ava', 'noor'],
+    askerIds: ['ava', 'noor'],
+    roles: { ava: 'fib', noor: 'truth' },
+    realObjectId: {},
+    coverIds: {},
+    coverChoice: {},
+    chosenCoverId: {},
+    typedClaim: {},
+    fetchCardId: {},
+    verdicts: {},
+    bonuses: {},
+    cardsDrawn: {},
+    currentCardId: null,
+    secretQueue: [],
+  },
+} satisfies GameState;
+
 jest.mock('../src/session/Session', () => ({
-  useSession: () => ({
-    state: {
-      config: {
-        mode: 'duel',
-        players: [
-          { id: 'ava', name: 'Ava' },
-          { id: 'noor', name: 'Noor' },
-        ],
-        rounds: 5,
-        clockSeconds: 'off',
-        fibChance: 50,
-        fetchCards: false,
-        cardsPerPlayer: 3,
-      },
-      phase: 'reveal',
-      roundIndex: 0,
-      scores: {},
-      interrogationDeck: { draw: [], discard: [] },
-      fetchDeck: { draw: [], discard: [] },
-      summary: null,
-      round: {
-        hiderIds: ['ava', 'noor'],
-        askerIds: ['ava', 'noor'],
-        roles: { ava: 'fib', noor: 'truth' },
-        realObjectId: {},
-        coverIds: {},
-        coverChoice: {},
-        chosenCoverId: {},
-        typedClaim: {},
-        fetchCardId: {},
-        verdicts: {},
-        bonuses: {},
-        cardsDrawn: {},
-        currentCardId: null,
-        secretQueue: [],
-      },
-    },
-  }),
+  useSession: () => ({ state: mockState }),
 }));
 
 const WINDOW = { width: 1097, height: 617, scale: 1, fontScale: 1 };
