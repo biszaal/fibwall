@@ -24,6 +24,19 @@ npx eas build --profile development --platform android
 
 `preview` is an internal build without the dev client. `production` is the store build. The iOS image pin is `macos-tahoe-26.6-xcode-27.1`. If EAS rejects that image, use the `xcode-26.6` image and note it in `docs/DECISIONS.md`.
 
+## Submit
+
+Store submission waits for Bishal's OK.
+
+```bash
+npx eas submit --profile production --platform ios
+npx eas submit --profile production --platform android
+```
+
+iOS sends the build to App Store Connect, under the team ID and app ID in `eas.json`. Android sends the app bundle to the Play production track as a **draft**. Nothing goes to Google for review until someone opens the draft in Play Console and sends it. Google accepts only draft releases until an app's first release is published. To make later `eas submit` runs roll out on their own, change `releaseStatus` to `completed`.
+
+The Android submit needs a Google Play service-account key with release rights for the app. Upload it to EAS once with `npx eas credentials --platform android` (production, then Google Service Account), so the key stays on EAS and `eas.json` doesn't point to any file. Never commit the key: `.gitignore` blocks the usual key file names. Google also requires the first app bundle of a new app to be uploaded by hand in Play Console, before `eas submit` can send any.
+
 ## Checks
 
 ```bash
