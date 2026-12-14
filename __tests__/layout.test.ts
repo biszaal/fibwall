@@ -42,6 +42,8 @@ describe('tablet layout', () => {
 
   test('type grows on a tablet and every target is at least 44 points', () => {
     expect(typeScaleFor('compact')).toBe(1);
+    expect(typeScaleFor('regular')).toBe(1.2);
+    expect(typeScaleFor('expanded')).toBe(1.35);
     expect(typeScaleFor('regular')).toBeGreaterThan(1);
     expect(typeScaleFor('expanded')).toBeGreaterThan(typeScaleFor('regular'));
     expect(filmingTypeScale(1)).toBeGreaterThan(1);
@@ -90,6 +92,50 @@ describe('tablet layout', () => {
     expect(frame.left + frame.width).toBeLessThanOrEqual(1366 * (1 - 0.15) + 1);
     expect(frame.top + frame.height).toBeLessThanOrEqual(1024 * (1 - 0.2) + 1);
     expect(frame.width / frame.height).toBeCloseTo(9 / 16, 2);
+  });
+
+  test('phones, iPads and a 10-inch tablet keep the scale from before the short-window rule, apart from a phone held sideways', () => {
+    const sameAsWidth: ReadonlyArray<readonly [string, number, number, number]> = [
+      ['iPhone SE portrait', 375, 667, 1],
+      ['iPhone SE landscape', 667, 375, 1],
+      ['iPhone portrait', 390, 844, 1],
+      ['large phone portrait', 430, 932, 1],
+      ['Android phone portrait', 360, 800, 1],
+      ['iPad mini portrait', 744, 1133, 1],
+      ['iPad mini landscape', 1133, 744, 1.35],
+      ['iPad 10.2 portrait', 810, 1080, 1.2],
+      ['iPad 10.2 landscape', 1080, 810, 1.35],
+      ['iPad Pro 11 portrait', 834, 1194, 1.2],
+      ['iPad Pro 11 landscape', 1194, 834, 1.35],
+      ['iPad Pro 12.9 portrait', 1024, 1366, 1.35],
+      ['iPad Pro 12.9 landscape', 1366, 1024, 1.35],
+      ['10-inch portrait', 720, 1280, 1],
+      ['10-inch landscape', 1280, 720, 1.35],
+      ['7-inch portrait', 617, 1097, 1],
+    ];
+    for (const [name, width, height, scale] of sameAsWidth) {
+      const size = sizeClassForWidth(width);
+      expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale });
+      expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale: typeScaleFor(size) });
+    }
+    // A phone in landscape is under 700 points tall, so the short-window rule gives 1.
+    // Width alone would have been 1.2. Phones stay locked to portrait.
+    for (const [name, width, height] of [
+      ['iPhone landscape', 844, 390],
+      ['large phone landscape', 932, 430],
+      ['Android phone landscape', 800, 360],
+    ] as const) {
+      const size = sizeClassForWidth(width);
+      expect({ name, scale: typeScaleFor(size, height) }).toEqual({ name, scale: 1 });
+      expect(typeScaleFor(size)).toBe(1.2);
+    }
+  });
+
+  test('a 7-inch landscape window is smaller than width alone', () => {
+    const size = sizeClassForWidth(1097);
+    expect(typeScaleFor(size)).toBe(1.35);
+    expect(typeScaleFor(size, 617)).toBe(1);
+    expect(typeScaleFor(size, 617)).toBeLessThan(typeScaleFor(size));
   });
 });
 
