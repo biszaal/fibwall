@@ -78,6 +78,8 @@ function checkAppConfig(config) {
     'android.permission.RECORD_AUDIO',
     'android.permission.READ_EXTERNAL_STORAGE',
     'android.permission.WRITE_EXTERNAL_STORAGE',
+    'android.permission.SYSTEM_ALERT_WINDOW',
+    'android.permission.DUMP',
   ]) {
     if (!blocked.includes(permission)) fail(`Android must block ${permission}`);
   }
